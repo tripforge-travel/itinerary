@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: itinerary
+  data:
+    mongodb:
+      # DocumentDB: URI without credentials (tls=true&retryWrites=false in perf), credentials from secrets.
+      uri: ${MONGO_URI:mongodb://localhost:27017/?retryWrites=false}
+      database: itinerary
+      auto-index-creation: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: itinerary
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful
+
+tripforge:
+  mongo:
+    username: ${MONGO_USERNAME:}
+    password: ${MONGO_PASSWORD:}
+    tls-ca-file: ${MONGO_TLS_CA_FILE:}
+
+itinerary:
+  inventory:
+    # Base URLs of the inventory services, for each item's current status.
+    flights-url: ${FLIGHTS_URL:http://localhost:8081}
+    hotels-url: ${HOTELS_URL:http://localhost:8082}
+    cars-url: ${CARS_URL:http://localhost:8083}
+    connect-timeout: 2s
+    read-timeout: 5s
+  trips:
+    default-page-size: 20
+    max-page-size: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    git:
+      mode: simple
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true

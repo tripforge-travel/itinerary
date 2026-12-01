@@ -1,0 +1,19 @@
+# Common values for itinerary (shared chart: tripforge-service).
+service:
+  name: itinerary
+  team: customer
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+# DocumentDB TLS: the platform's AWS CA bundle, mounted at /certs/rds-ca.pem.
+caBundle:
+  enabled: true
+
+env:
+  MONGO_TLS_CA_FILE: /certs/rds-ca.pem
+  # Current status of each trip item (GET /items/{id}).
+  FLIGHTS_URL: http://flights.tripforge-shopping.svc.cluster.local:8080
+  HOTELS_URL: http://hotels.tripforge-shopping.svc.cluster.local:8080
+  CARS_URL: http://cars.tripforge-shopping.svc.cluster.local:8080
