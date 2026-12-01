@@ -11,7 +11,7 @@ resources:
     memory: 1Gi
 env:
   # DocumentDB cluster endpoint; no credentials in the URI (they come from the secret below).
-  MONGO_URI: "mongodb://__DOCDB_ENDPOINT__:27017/?tls=true&replicaSet=rs0&retryWrites=false"
+  MONGO_URI: "mongodb://tripforge-perf.cluster-cbgo4msoq86y.us-east-2.docdb.amazonaws.com:27017/?tls=true&replicaSet=rs0&retryWrites=false"
 secrets:
   - {env: MONGO_USERNAME, key: tripforge/perf/itinerary/mongo, property: username}
   - {env: MONGO_PASSWORD, key: tripforge/perf/itinerary/mongo, property: password}
